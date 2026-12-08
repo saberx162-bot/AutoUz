@@ -1,60 +1,200 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AutoUz — Avtomobillar Katalogi</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
 
-<style>
-.car-details {
-  display: none;
-  background: #f3f4f6;
-  color: #111;
-  padding: 15px;
-  border-radius: 12px;
-  margin-top: 10px;
-}
-.car-details.show {
-  display: block;
-}
-.details-btn {
-  background: #111827;
-  color: white;
-  border: none;
-  padding: 12px 20px;
-  border-radius: 8px;
-  cursor: pointer;
-  margin-top: 10px;
-}
-.car-details p {
-  margin: 8px 0;
-}
-</style>
+    body {
+      background-color: #f3f4f6;
+      color: #111827;
+      line-height: 1.5;
+    }
 
-<script>
-function toggleDetails(button) {
-  const details = button.nextElementSibling;
-  details.classList.toggle("show");
-  button.textContent = details.classList.contains("show")
-    ? "Yopish ▲"
-    : "Batafsil ▼";
-}
-</script>
+    header {
+      background-color: #111827;
+      color: #ffffff;
+      padding: 16px 20px;
+      text-align: center;
+    }
 
-<!-- BYD Chazor -->
-<button class="details-btn" onclick="toggleDetails(this)">
-  Batafsil ▼
-</button>
-<div class="car-details">
-  <h3>BYD Chazor — Texnik ma'lumotlar</h3>
-  <p>Dvigatel: Gibrid</p>
-  <p>Uzatmalar qutisi: E-CVT</p>
-  <p>O'rindiqlar: 5 ta</p>
-  <p>Yoqilg'i: Benzin / Elektr</p>
-</div>
+    header h1 {
+      font-size: 24px;
+    }
 
-<!-- Chevrolet Malibu -->
-<button class="details-btn" onclick="toggleDetails(this)">
-  Batafsil ▼
-</button>
-<div class="car-details">
-  <h3>Chevrolet Malibu — Texnik ma'lumotlar</h3>
-  <p>Dvigatel: 2.0 Turbo</p>
-  <p>Uzatmalar qutisi: Avtomat</p>
-  <p>O'rindiqlar: 5 ta</p>
-  <p>Yoqilg'i: Benzin</p>
-</div>
+    header span {
+      color: #3b82f6;
+    }
+
+    .container {
+      max-width: 1000px;
+      margin: 28px auto;
+      padding: 0 16px;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 20px;
+    }
+
+    .car-card {
+      background: #ffffff;
+      border-radius: 14px;
+      overflow: hidden;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+      display: flex;
+      flex-direction: column;
+    }
+
+    .car-img {
+      width: 100%;
+      height: 190px;
+      object-fit: cover;
+      background-color: #e5e7eb;
+    }
+
+    .car-body {
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+    }
+
+    .car-title {
+      font-size: 19px;
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+
+    .car-price {
+      font-size: 17px;
+      font-weight: 700;
+      color: #2563eb;
+      margin-bottom: 12px;
+    }
+
+    .details-btn {
+      background: #111827;
+      color: white;
+      border: none;
+      padding: 12px 20px;
+      border-radius: 10px;
+      cursor: pointer;
+      font-size: 15px;
+      font-weight: 600;
+      margin-top: auto;
+    }
+
+    .car-details {
+      display: none;
+      background: #f3f4f6;
+      color: #111;
+      padding: 15px;
+      border-radius: 12px;
+      margin-top: 10px;
+      font-size: 14px;
+    }
+
+    .car-details.show {
+      display: block;
+    }
+
+    .car-details p {
+      margin-bottom: 6px;
+    }
+
+    .car-details p:last-child {
+      margin-bottom: 0;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>Auto<span>Uz</span> Mashinalar</h1>
+  </header>
+
+  <main class="container">
+
+    <!-- 1-mashina -->
+    <div class="car-card">
+      <img
+        class="car-img"
+        src="https://images.unsplash.com/photo-1552519507-da3b142c6e3d?auto=format&fit=crop&w=800&q=80"
+        alt="Chevrolet Malibu"
+      />
+      <div class="car-body">
+        <div class="car-title">Chevrolet Malibu</div>
+        <div class="car-price">$28,500</div>
+        <button class="details-btn" onclick="toggleDetails(this)">Batafsil ma'lumot</button>
+        <div class="car-details">
+          <p><strong>Yili:</strong> 2024</p>
+          <p><strong>Dvigatel:</strong> 2.0L Turbo</p>
+          <p><strong>Uzatmalar qutisi:</strong> Avtomat</p>
+          <p><strong>Yoqilg'i:</strong> Benzin</p>
+          <p><strong>Tavsif:</strong> Qulay sedan, shahar va uzoq safarlar uchun mos.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- 2-mashina -->
+    <div class="car-card">
+      <img
+        class="car-img"
+        src="https://images.unsplash.com/photo-1593941707882-a5bba14938c7?auto=format&fit=crop&w=800&q=80"
+        alt="BYD Song Plus"
+      />
+      <div class="car-body">
+        <div class="car-title">BYD Song Plus</div>
+        <div class="car-price">$31,000</div>
+        <button class="details-btn" onclick="toggleDetails(this)">Batafsil ma'lumot</button>
+        <div class="car-details">
+          <p><strong>Yili:</strong> 2025</p>
+          <p><strong>Turi:</strong> Gibrid / Elektro</p>
+          <p><strong>Yurish zaxirasi:</strong> 1100 km</p>
+          <p><strong>Kuzov:</strong> Krossover</p>
+          <p><strong>Tavsif:</strong> Tejamkor, zamonaviy boshqaruv va keng salon.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- 3-mashina -->
+    <div class="car-card">
+      <img
+        class="car-img"
+        src="https://images.unsplash.com/photo-1617788138017-80ad40651399?auto=format&fit=crop&w=800&q=80"
+        alt="Kia K5"
+      />
+      <div class="car-body">
+        <div class="car-title">Kia K5</div>
+        <div class="car-price">$32,000</div>
+        <button class="details-btn" onclick="toggleDetails(this)">Batafsil ma'lumot</button>
+        <div class="car-details">
+          <p><strong>Yili:</strong> 2024</p>
+          <p><strong>Dvigatel:</strong> 2.5L GDI</p>
+          <p><strong>Uzatmalar qutisi:</strong> Avtomat</p>
+          <p><strong>Yoqilg'i:</strong> Benzin</p>
+          <p><strong>Tavsif:</strong> Sportcha dizayn va yuqori darajadagi qulaylik.</p>
+        </div>
+      </div>
+    </div>
+
+  </main>
+
+  <script>
+    function toggleDetails(btn) {
+      const details = btn.nextElementSibling;
+      details.classList.toggle("show");
+      btn.textContent = details.classList.contains("show")
+        ? "Yopish"
+        : "Batafsil ma'lumot";
+    }
+  </script>
+
+</body>
+</html>
