@@ -1,113 +1,69 @@
-
-
 <!DOCTYPE html>
-
 <html lang="uz">
-
 <head>
-
 <meta charset="UTF-8">
-
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-<title>AutoUz | World Cars</title>
-
+<title>AutoUz</title>
 <style>
-
 *{box-sizing:border-box}
-
-body{margin:0;background:#090b10;color:white;font-family:Arial,sans-serif}
-
-header{padding:22px 7%;display:flex;justify-content:space-between;border-bottom:1px solid #333}
-
-.logo{font-size:28px;font-weight:bold;color:#ff303c}
-
-nav a{color:white;text-decoration:none;margin-left:15px}
-
-.hero{padding:75px 7%;background:linear-gradient(120deg,#171923,#351018)}
-
-h1{font-size:48px;margin:10px 0}
-
-h1 span{color:#ff303c}
-
-p{color:#bbb;line-height:1.7}
-
-button{background:#ff303c;color:white;border:0;padding:13px 22px;border-radius:7px;font-weight:bold}
-
-section{padding:35px 7%}
-
-input{width:100%;padding:15px;background:#171d29;border:1px solid #444;color:white;border-radius:8px}
-
-.cars{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px;margin-top:25px}
-
-.card{background:#171d29;border:1px solid #333;border-radius:12px;padding:20px}
-
-.card h3{color:#ff5962}
-
-footer{text-align:center;padding:30px;color:#999;border-top:1px solid #333}
-
+body{margin:0;background:#080a10;color:white;font-family:Arial}
+header{padding:20px;display:flex;justify-content:space-between}
+.logo{font-size:30px;font-weight:bold;color:#ff3040}
+.hero{padding:65px 25px;background:linear-gradient(120deg,#171522,#35101a)}
+.hero h1{font-size:45px}
+.hero span{color:#ff3040}
+button{background:#ff3040;color:white;border:0;padding:15px 22px;border-radius:10px;font-weight:bold}
+section{padding:25px}
+input{width:100%;padding:15px;border-radius:10px;margin:15px 0}
+.car{background:#171d29;padding:18px;border-radius:15px;margin:15px 0}
+.car h3{color:#ff4050}
 </style>
-
 </head>
-
 <body>
-
 <header>
-
 <div class="logo">AUTO UZ</div>
-
-<nav><a href="#cars">Avtomobillar</a></nav>
-
+<div>Avtomobillar</div>
 </header>
-
 <div class="hero">
-
 <p>WORLD CAR ENCYCLOPEDIA</p>
-
 <h1>DUNYO <span>AVTOMOBILLARI</span></h1>
-
-<p>1900-yildan hozirgi kungacha barcha avtomobillar haqida ma'lumot.</p>
-
-<a href="#cars"><button>Avtomobillarni ko'rish</button></a>
-
+<p>1900-yildan hozirgi kungacha avtomobillar haqida ma'lumot.</p>
+<button onclick="document.getElementById('cars').scrollIntoView()">Avtomobillarni ko'rish</button>
 </div>
-
 <section id="cars">
-
-<h2>Avtomobillar katalogi</h2>
-
-<input id="search" placeholder="Mashina nomini qidiring..." oninput="findCars()">
-
-<div class="cars" id="list"></div>
-
+<h2>Barcha avtomobillar</h2>
+<input id="search" placeholder="Avtomobil qidirish..." oninput="showCars()">
+<div id="list"></div>
 </section>
-
-<footer>© 2026 AutoUz — Barcha avtomobillar bir joyda.</footer>
-
 <script>
-
 const cars=[
-
-["BMW M4","Germaniya","510 ot kuchi","Sport"],
-
-["Mercedes-Benz S-Class","Germaniya","496 ot kuchi","Premium"],
-
-["BYD Chazor","Xitoy","197 ot kuchi","Gibrid"],
-
-["Toyota Supra","Yaponiya","382 ot kuchi","Sport"],
-
-["Ferrari F40","Italiya","478 ot kuchi","Klassik"],
-
-["Chevrolet Cobalt","AQSH","106 ot kuchi","Sedan"],
-
-["Lamborghini Aventador","Italiya","770 ot kuchi","Supercar"],
-
-["Porsche 911","Germaniya","388 ot kuchi","Sport"]
-
+["Chevrolet","Gentra","Sedan"],
+["Chevrolet","Cobalt","Sedan"],
+["Chevrolet","Malibu","Sedan"],
+["Chevrolet","Damas","Miniven"],
+["Chevrolet","Lacetti","Sedan"],
+["Chevrolet","Tracker","Krossover"],
+["BYD","Chazor","Gibrid"],
+["BYD","Song Plus","Krossover"],
+["BYD","Han","Sedan"],
+["BYD","Seagull","Elektromobil"],
+["Mercedes-Benz","E-Class","Sedan"],
+["Mercedes-Benz","S-Class","Sedan"],
+["BMW","3 Series","Sedan"],
+["BMW","X5","Krossover"],
+["Toyota","Camry","Sedan"],
+["Toyota","Land Cruiser","SUV"],
+["Tesla","Model 3","Elektromobil"],
+["Tesla","Model Y","Elektromobil"],
+["Lamborghini","Urus","SUV"],
+["Ferrari","488","Sportkar"]
 ];
-
-function findCars(){
-
+function showCars(){
 let q=document.getElementById("search").value.toLowerCase();
+document.getElementById("list").innerHTML=cars.filter(c=>c.join(" ").toLowerCase().includes(q)).map(c=>`<div class="car"><h3>${c[1]}</h3><p>Brend: ${c[0]}</p><p>Turi: ${c[2]}</p></div>`).join("");
+}
+showCars();
+</script>
+</body>
+</html>
 
-document.getElementById("list").innerHTML=cars.filter(c=>c.join(" ").toLowerCase().includes(q)).map(c=>`<div class="card"><h3>${c[0]}</h3><p>Davlat: ${c[1]}</p><p>Quvvat: ${c[2]}</p><p>Turi: ${c[3]}</p><
