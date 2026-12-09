@@ -1,1 +1,186 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>avtoworld — Dunyo Avtomobillari Bazasi</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; }
+    body { background: #0b1120; color: #f8fafc; line-height: 1.5; }
+    header { background: #111827; padding: 22px 18px; border-bottom: 1px solid #1f2937; text-align: center; }
+    header h1 { font-size: 28px; margin-bottom: 4px; letter-spacing: 0.5px; }
+    header h1 span { color: #38bdf8; }
+    .author { font-size: 13px; color: #38bdf8; font-weight: 600; margin-bottom: 6px; }
+    header p { color: #9ca3af; font-size: 13px; margin-bottom: 16px; }
 
+    .controls { max-width: 1240px; margin: 0 auto; display: flex; flex-direction: column; gap: 10px; }
+    .bar { display: flex; gap: 8px; flex-wrap: wrap; }
+    .bar input, .bar select, .bar button {
+      height: 40px; padding: 0 12px; border-radius: 10px;
+      border: 1px solid #374151; background: #0b1120; color: #fff; font-size: 13.5px;
+    }
+    .bar input { flex: 2; min-width: 220px; }
+    .bar select { flex: 1; min-width: 145px; }
+    .bar input:focus, .bar select:focus { outline: none; border-color: #38bdf8; }
+
+    .actions { display: flex; gap: 8px; flex-wrap: wrap; justify-content: center; }
+    .act-btn {
+      height: 36px; padding: 0 13px; border-radius: 9px; border: 1px solid #374151;
+      background: #1f2937; color: #e5e7eb; font-size: 13px; font-weight: 600; cursor: pointer;
+    }
+    .act-btn:hover { border-color: #38bdf8; color: #fff; }
+    .act-btn.active { background: #0284c7; border-color: #0284c7; color: #fff; }
+    .act-btn.danger { background: #991b1b; border-color: #ef4444; color: #fff; }
+    .act-btn.danger:hover { background: #dc2626; }
+
+    .compare-box {
+      display: none; max-width: 1240px; margin: 16px auto 0; padding: 0 16px;
+    }
+    .compare-box.show { display: block; }
+    .compare-inner {
+      background: #111827; border: 1px solid #0284c7; border-radius: 14px; padding: 16px;
+    }
+    .compare-head {
+      display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 12px; flex-wrap: wrap;
+    }
+    .compare-head h2 { font-size: 17px; color: #38bdf8; }
+    .compare-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 12px; }
+    .cmp-card { background: #0b1120; border: 1px solid #1f2937; border-radius: 12px; padding: 12px; }
+    .cmp-card h3 { font-size: 16px; margin-bottom: 8px; color: #fff; }
+    .cmp-row { display: flex; justify-content: space-between; padding: 5px 0; border-bottom: 1px solid #1f2937; font-size: 13px; }
+    .cmp-row:last-child { border-bottom: none; }
+    .cmp-row span { color: #9ca3af; }
+
+    .meta-bar {
+      max-width: 1240px; margin: 14px auto 0; padding: 0 16px;
+      display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px; font-size: 13px; color: #9ca3af;
+    }
+
+    .grid {
+      max-width: 1240px; margin: 14px auto 48px; padding: 0 16px;
+      display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 13px;
+    }
+    .card {
+      background: #111827; border: 1px solid #1f2937; border-radius: 14px; padding: 14px;
+      display: flex; flex-direction: column; transition: border-color 0.15s ease;
+    }
+    .card:hover { border-color: #374151; }
+    .card.compared { border-color: #38bdf8; }
+
+    .top { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; margin-bottom: 4px; }
+    .title { font-size: 15.5px; font-weight: 700; color: #fff; }
+    .badges { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
+    .hp {
+      background: rgba(16,185,129,0.15); color: #34d399; border: 1px solid rgba(16,185,129,0.35);
+      padding: 2px 8px; border-radius: 999px; font-size: 11.5px; font-weight: 700; white-space: nowrap;
+    }
+    .fav-btn {
+      background: transparent; border: 1px solid #374151; color: #9ca3af; border-radius: 8px;
+      width: 28px; height: 26px; cursor: pointer; font-size: 14px; line-height: 1;
+    }
+    .fav-btn.active { color: #facc15; border-color: #facc15; background: rgba(250, 204, 21, 0.12); }
+
+    .sub { font-size: 12px; color: #9ca3af; margin-bottom: 10px; }
+    .specs { display: grid; grid-template-columns: 1fr 1fr; gap: 7px; margin-bottom: 10px; font-size: 12px; }
+    .spec { background: #0b1120; border: 1px solid #1f2937; border-radius: 9px; padding: 6px 8px; }
+    .spec span { display: block; color: #9ca3af; font-size: 10.5px; }
+
+    .card-btns { display: grid; grid-template-columns: 1fr auto; gap: 7px; margin-top: auto; }
+    .btn {
+      padding: 8px 10px; border: none; border-radius: 9px; background: #0284c7;
+      color: #fff; font-weight: 700; font-size: 12.5px; cursor: pointer;
+    }
+    .btn:hover { background: #0369a1; }
+    .cmp-btn {
+      padding: 8px 10px; border-radius: 9px; border: 1px solid #374151;
+      background: #0b1120; color: #e5e7eb; font-weight: 600; font-size: 12px; cursor: pointer;
+    }
+    .cmp-btn.selected { background: #1d4ed8; border-color: #60a5fa; color: #fff; }
+
+    .extra { display: none; margin-top: 9px; padding: 9px; border-radius: 9px; background: #0b1120; font-size: 12px; color: #e5e7eb; border: 1px solid #1f2937; }
+    .extra.show { display: block; }
+    .extra p { margin-bottom: 3px; }
+    .extra p:last-child { margin-bottom: 0; }
+
+    .empty { grid-column: 1 / -1; text-align: center; padding: 36px 16px; background: #111827; border-radius: 14px; color: #9ca3af; }
+    footer { text-align: center; padding: 20px 16px 32px; color: #9ca3af; font-size: 13px; border-top: 1px solid #1f2937; }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>avto<span>world</span></h1>
+    <div class="author">by sadriddinov sabriddin</div>
+    <p>Dunyo avtomobillari bazasi: qidiruv, filtrlar, saralash, sevimlilar va 2 ta mashinani solishtirish</p>
+
+    <div class="controls">
+      <div class="bar">
+        <input id="q" type="text" placeholder="Model, brend, davlat yoki dvigatel bo‘yicha qidirish..." oninput="render()" />
+        <select id="country" onchange="render()">
+          <option value="all">Barcha davlatlar</option>
+        </select>
+        <select id="body" onchange="render()">
+          <option value="all">Barcha kuzovlar</option>
+          <option value="Sedan">Sedan</option>
+          <option value="Krossover / SUV">Krossover / SUV</option>
+          <option value="Sport / Giperkar">Sport / Giperkar</option>
+          <option value="Pikap / Miniven">Pikap / Miniven</option>
+        </select>
+        <select id="hp" onchange="render()">
+          <option value="0">Barcha ot kuchi</option>
+          <option value="150">150+ o.k.</option>
+          <option value="300">300+ o.k.</option>
+          <option value="500">500+ o.k.</option>
+          <option value="800">800+ o.k.</option>
+        </select>
+        <select id="fuel" onchange="render()">
+          <option value="all">Barcha yoqilg‘i</option>
+          <option value="Benzin">Benzin</option>
+          <option value="Gibrid">Gibrid</option>
+          <option value="Elektr">Elektr</option>
+          <option value="Dizel">Dizel</option>
+        </select>
+        <select id="sort" onchange="render()">
+          <option value="default">Tartib: Standart</option>
+          <option value="hp-desc">Ot kuchi: Ko‘pdan kamga</option>
+          <option value="hp-asc">Ot kuchi: Kamdan ko‘pga</option>
+          <option value="accel-asc">0–100 km/s: Eng tez</option>
+          <option value="speed-desc">Maks. tezlik: Yuqoridan</option>
+        </select>
+      </div>
+
+      <div class="actions">
+        <button type="button" class="act-btn" id="favFilterBtn" onclick="toggleOnlyFav()">★ Sevimlilar (<span id="favCount">0</span>)</button>
+        <button type="button" class="act-btn" id="cmpToggleBtn" onclick="toggleCompareBox()">⚖ Solishtirish (<span id="cmpCount">0</span>/2)</button>
+        <button type="button" class="act-btn" onclick="setAllDetails(true)">▼ Barchasini ochish</button>
+        <button type="button" class="act-btn" onclick="setAllDetails(false)">▲ Barchasini yopish</button>
+        <button type="button" class="act-btn danger" onclick="resetAll()">Tozalash</button>
+      </div>
+    </div>
+  </header>
+
+  <section class="compare-box" id="compareBox">
+    <div class="compare-inner">
+      <div class="compare-head">
+        <h2>2 ta avtomobilni solishtirish</h2>
+        <button type="button" class="act-btn danger" onclick="clearCompare()">Solishtirishni tozalash</button>
+      </div>
+      <div class="compare-grid" id="compareGrid"></div>
+    </div>
+  </section>
+
+  <div class="meta-bar">
+    <span id="count"></span>
+    <span id="stats"></span>
+  </div>
+
+  <main class="grid" id="grid"></main>
+
+  <footer>avtoworld — by sadriddinov sabriddin</footer>
+
+  <script>
+    const RAW_CARS = [
+      ["Chevrolet Damas","O‘zbekiston",38,"Benzin","0.8L 3-silindr","24.0 s","120 km/s","5-MT","Pikap / Miniven","Ixcham yuk va yo‘lovchi mikroavtobusi."],
+      ["Chevrolet Labo","O‘zbekiston",38,"Benzin","0.8L 3-silindr","24.5 s","115 km/s","5-MT","Pikap / Miniven","Kichik yuk tashish pikapi."],
+      ["Chevrolet Matiz","O‘zbekiston",51,"Benzin","0.8L 3-silindr","17.0 s","144 km/s","5-MT","Sedan","Kichik shahar avtomobili."],
+      ["Chevrolet Spark","O‘zbekiston",85,"Benzin","1.25L Atmosferik","12.4 s","170 km/s","4-AT / 5-MT","Sedan","Shahar uchun ixcham va tejamkor model."],
+      ["Chevrolet Nexia 3","O‘zbekiston",106,"Benzin","1.5L Atmosferik","11
